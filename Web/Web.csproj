@@ -19,7 +19,7 @@
     <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" />
     <PackageReference Include="Moq" />
     <PackageReference Include="MudBlazor" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore" VersionOverride="10.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Services\" />
