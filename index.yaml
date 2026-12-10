@@ -263,6 +263,15 @@ entries:
     - https://github.com/Brixel/HaSpMan/releases/download/haspman-0.39.2/haspman-0.39.2.tgz
     version: 0.39.2
   - apiVersion: v2
+    created: "2026-12-10T19:54:03.239366293Z"
+    description: A Helm chart for deploying the HaSpMan project to Kubernetes
+    digest: cce0512a653b93112fe55458970ac5c92fd1878afb7b27859d13e23dee1871a8
+    name: haspman
+    type: application
+    urls:
+    - https://github.com/Brixel/HaSpMan/releases/download/haspman-0.39.2-hotfix1/haspman-0.39.2-hotfix1.tgz
+    version: 0.39.2-hotfix1
+  - apiVersion: v2
     created: "2023-10-12T17:45:59.653121765Z"
     description: A Helm chart for deploying the HaSpMan project to Kubernetes
     digest: d439588acfa7d56ad827f3c044b9a23a5b31e9729873a066a59233cf379a1e2d
@@ -1414,4 +1423,4 @@ entries:
     urls:
     - https://github.com/Brixel/HaSpMan/releases/download/haspman-0.19.0-helm-chart.5/haspman-0.19.0-helm-chart.5.tgz
     version: 0.19.0-helm-chart.5
-generated: "2026-12-10T19:26:40.954885398Z"
+generated: "2026-12-10T19:54:03.239937677Z"
