@@ -27,7 +27,7 @@ public class AddDebitTransactionHandler : IRequestHandler<AddDebitTransactionCom
             request.MemberId,
             request.TransactionTypeAmounts);
 
-        financialYear.AddTransaction(transaction);
+        _financialYearRepository.AddTransaction(financialYear, transaction);
 
         await _financialYearRepository.SaveChangesAsync(cancellationToken);
 
