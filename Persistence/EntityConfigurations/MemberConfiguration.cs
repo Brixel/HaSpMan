@@ -11,6 +11,8 @@ public class MemberConfiguration : IEntityTypeConfiguration<Member>
 {
     public void Configure(EntityTypeBuilder<Member> builder)
     {
+        builder.HasKey(x => x.Id);
+
         builder.OwnsOne(p => p.Address, AddressConfiguration());
 
         builder.Property(p => p.FirstName).HasColumnType("varchar").HasMaxLength(50);

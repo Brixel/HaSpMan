@@ -52,9 +52,8 @@ public class When_adding_a_member : IDisposable
     {
         var command = CreateCommand();
 
-        var result = await _sut.Handle(command, CancellationToken.None);
+        await _sut.Handle(command, CancellationToken.None);
 
-        result.Should().NotBeEmpty();
         _memberRepositoryMock.Verify(x =>
             x.Add(It.Is<Domain.Member>(m =>
                 m.FirstName == "Jane"
@@ -117,9 +116,8 @@ public class When_adding_a_member : IDisposable
             address: new Address("Other Street", "Ghent", "Belgium", "9000", "2B"),
             email: "other@example.com");
 
-        var result = await _sut.Handle(command, CancellationToken.None);
+        await _sut.Handle(command, CancellationToken.None);
 
-        result.Should().NotBeEmpty();
         _memberRepositoryMock.Verify(x => x.Add(It.IsAny<Domain.Member>()), Times.Once);
     }
 }

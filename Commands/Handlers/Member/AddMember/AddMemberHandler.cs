@@ -6,7 +6,7 @@ using Persistence;
 
 namespace Commands.Handlers.Member.AddMember;
 
-public class AddMemberHandler : IRequestHandler<AddMemberCommand, Guid>
+public class AddMemberHandler : IRequestHandler<AddMemberCommand>
 {
     private readonly IMemberRepository _memberRepository;
     private readonly HaSpManContext _dbContext;
@@ -17,7 +17,7 @@ public class AddMemberHandler : IRequestHandler<AddMemberCommand, Guid>
         _dbContext = dbContext;
     }
 
-    public async Task<Guid> Handle(AddMemberCommand request, CancellationToken cancellationToken)
+    public async Task Handle(AddMemberCommand request, CancellationToken cancellationToken)
     {
         await EnsureMemberIsNotDuplicate(request, cancellationToken);
 
@@ -34,7 +34,6 @@ public class AddMemberHandler : IRequestHandler<AddMemberCommand, Guid>
 
         _memberRepository.Add(newMember);
         await _memberRepository.Save(cancellationToken);
-        return newMember.Id;
     }
 
     private async Task EnsureMemberIsNotDuplicate(AddMemberCommand command, CancellationToken ct)
