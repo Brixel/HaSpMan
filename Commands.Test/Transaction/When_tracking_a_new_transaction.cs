@@ -47,7 +47,9 @@ public class When_tracking_a_new_transaction_through_a_tracked_financial_year : 
         var financialYear = _context.FinancialYears.Single();
         var transaction = CreateTransaction();
 
-        _repository.AddTransaction(financialYear, transaction);
+        financialYear.AddTransaction(transaction);
+
+        _repository.Add(financialYear);
 
         _context.ChangeTracker.DetectChanges();
         _context.ChangeTracker.Entries<Domain.Transaction>()
@@ -60,7 +62,9 @@ public class When_tracking_a_new_transaction_through_a_tracked_financial_year : 
         var financialYear = _context.FinancialYears.Single();
         var transaction = CreateTransaction();
 
-        _repository.AddTransaction(financialYear, transaction);
+        financialYear.AddTransaction(transaction);
+
+        _repository.Add(financialYear);
 
         financialYear.Transactions.Should().Contain(transaction);
     }

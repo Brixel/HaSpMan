@@ -110,9 +110,6 @@ public class When_adding_a_debit_transaction
     public When_adding_a_debit_transaction()
     {
         _sut = new AddDebitTransactionHandler(_financialYearRepositoryMock.Object, _mediatorMock.Object);
-        _financialYearRepositoryMock
-            .Setup(x => x.AddTransaction(It.IsAny<Domain.FinancialYear>(), It.IsAny<Domain.Transaction>()))
-            .Callback<Domain.FinancialYear, Domain.Transaction>((year, transaction) => year.AddTransaction(transaction));
     }
 
     [Fact]

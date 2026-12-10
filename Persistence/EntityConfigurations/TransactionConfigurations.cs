@@ -11,7 +11,7 @@ public class TransactionConfiguration : IEntityTypeConfiguration<Transaction>
     {
         builder.ToTable("Transactions");
 
-        builder.HasKey(x => x);
+        builder.HasKey(x => x.Id);
 
         builder.HasDiscriminator<string>("Discriminator")
             .HasValue<DebitTransaction>(nameof(DebitTransaction))
