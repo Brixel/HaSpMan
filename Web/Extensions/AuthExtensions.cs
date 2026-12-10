@@ -30,8 +30,7 @@ public static class AuthExtensions
             options.ResponseType = Microsoft.IdentityModel.Protocols.OpenIdConnect.OpenIdConnectResponseType.Code;
             options.CallbackPath = new PathString("/callback");
 
-            options.Resource = oidcConfig.Audience;
-            options.RequireHttpsMetadata = false; //TODO
+            options.RequireHttpsMetadata = true;
             options.SaveTokens = true;
 
             // Add handling of lo
