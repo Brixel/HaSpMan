@@ -25,4 +25,23 @@ public static class FakerGenerator
 
     public static Faker<TransactionAttachment> TransactionAttachment => new Faker<TransactionAttachment>()
         .CustomInstantiator(f => new(f.Random.Guid(), f.System.FileName()));
+
+    public static Faker<Address> Address => new Faker<Address>()
+        .CustomInstantiator(f => new(
+            f.Address.StreetName(),
+            f.Address.City(),
+            f.Address.Country(),
+            f.Address.ZipCode(),
+            f.Random.Number(1, 999).ToString()));
+
+    public static Faker<Domain.Member> Member => new Faker<Domain.Member>()
+        .CustomInstantiator(f => new(
+            firstName: f.Name.FirstName(),
+            lastName: f.Name.LastName(),
+            address: Address.Generate(),
+            membershipFee: f.Random.Double(0, 100),
+            performedBy: f.Internet.UserName(),
+            membershipExpiryDate: null,
+            email: f.Internet.Email(),
+            phoneNumber: ""));
 }

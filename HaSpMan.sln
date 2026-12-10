@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.7.11925.98 stable
+VisualStudioVersion = 18.7.11925.98
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Web", "Web\Web.csproj", "{A7B0F294-7FFA-40EC-AADF-F8B7FE74B555}"
 EndProject
@@ -32,6 +32,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Domain.Test", "Domain.Test\Domain.Test.csproj", "{AFD477E3-A4CB-474C-B2F1-340B8FEBD0C9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Types.Test", "Types.Test\Types.Test.csproj", "{C094106E-9692-4513-B44B-276125EA321F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -163,6 +165,18 @@ Global
 		{AFD477E3-A4CB-474C-B2F1-340B8FEBD0C9}.Release|x64.Build.0 = Release|Any CPU
 		{AFD477E3-A4CB-474C-B2F1-340B8FEBD0C9}.Release|x86.ActiveCfg = Release|Any CPU
 		{AFD477E3-A4CB-474C-B2F1-340B8FEBD0C9}.Release|x86.Build.0 = Release|Any CPU
+		{C094106E-9692-4513-B44B-276125EA321F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C094106E-9692-4513-B44B-276125EA321F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C094106E-9692-4513-B44B-276125EA321F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{C094106E-9692-4513-B44B-276125EA321F}.Debug|x64.Build.0 = Debug|Any CPU
+		{C094106E-9692-4513-B44B-276125EA321F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{C094106E-9692-4513-B44B-276125EA321F}.Debug|x86.Build.0 = Debug|Any CPU
+		{C094106E-9692-4513-B44B-276125EA321F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C094106E-9692-4513-B44B-276125EA321F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C094106E-9692-4513-B44B-276125EA321F}.Release|x64.ActiveCfg = Release|Any CPU
+		{C094106E-9692-4513-B44B-276125EA321F}.Release|x64.Build.0 = Release|Any CPU
+		{C094106E-9692-4513-B44B-276125EA321F}.Release|x86.ActiveCfg = Release|Any CPU
+		{C094106E-9692-4513-B44B-276125EA321F}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
