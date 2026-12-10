@@ -10,6 +10,9 @@ public class TransactionConfiguration : IEntityTypeConfiguration<Transaction>
     public void Configure(EntityTypeBuilder<Transaction> builder)
     {
         builder.ToTable("Transactions");
+
+        builder.HasKey(x => x);
+
         builder.HasDiscriminator<string>("Discriminator")
             .HasValue<DebitTransaction>(nameof(DebitTransaction))
             .HasValue<CreditTransaction>(nameof(CreditTransaction));

@@ -27,7 +27,7 @@ public class AddCreditTransactionHandler : IRequestHandler<AddCreditTransactionC
             request.ReceivedDateTime, request.Description, new List<TransactionAttachment>(), request.MemberId,
             request.TransactionTypeAmounts);
 
-        _financialYearRepository.AddTransaction(financialYear, transaction);
+        financialYear.AddTransaction(transaction);
 
         await _financialYearRepository.SaveChangesAsync(cancellationToken);
 

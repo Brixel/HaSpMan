@@ -35,15 +35,6 @@ public class FinancialYearRepository : IFinancialYearRepository
         _context.FinancialYears.Add(financialYear);
     }
 
-    public void AddTransaction(FinancialYear financialYear, Transaction transaction)
-    {
-        financialYear.AddTransaction(transaction);
-        // The transaction's key is client-generated, so discovering it through
-        // the financial year graph would mark it as an existing entity and no
-        // INSERT would be issued for it. Track it explicitly as new instead.
-        _context.Set<Transaction>().Add(transaction);
-    }
-
     public async Task SaveChangesAsync(CancellationToken cancellationToken)
     {
         await _context.SaveChangesAsync(cancellationToken);
