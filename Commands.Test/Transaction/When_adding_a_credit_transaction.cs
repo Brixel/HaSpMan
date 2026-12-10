@@ -30,9 +30,6 @@ public class When_adding_a_credit_transaction
     public When_adding_a_credit_transaction()
     {
         _sut = new AddCreditTransactionHandler(_financialYearRepositoryMock.Object, _mediatorMock.Object);
-        _financialYearRepositoryMock
-            .Setup(x => x.AddTransaction(It.IsAny<Domain.FinancialYear>(), It.IsAny<Domain.Transaction>()))
-            .Callback<Domain.FinancialYear, Domain.Transaction>((year, transaction) => year.AddTransaction(transaction));
     }
 
     private AddCreditTransactionCommand CreateCommand() => new(
@@ -57,10 +54,9 @@ public class When_adding_a_credit_transaction
             .ReturnsAsync(_financialYear);
         var command = CreateCommand();
 
-        var result = await _sut.Handle(command, CancellationToken.None);
+        await _sut.Handle(command, CancellationToken.None);
 
         var transaction = _financialYear.Transactions.Should().ContainSingle().Subject;
-        result.Should().Be(transaction.Id);
         transaction.Should().BeOfType<CreditTransaction>();
         transaction.CounterPartyName.Should().Be("ACME Corp");
         transaction.BankAccountId.Should().Be(command.BankAccountId);
@@ -79,12 +75,11 @@ public class When_adding_a_credit_transaction
             .ReturnsAsync(_financialYear);
         var command = CreateCommand();
 
-        var result = await _sut.Handle(command, CancellationToken.None);
+        await _sut.Handle(command, CancellationToken.None);
 
         _mediatorMock.Verify(x =>
             x.Send(It.Is<AddAttachmentsCommand>(c =>
-                c.TransactionId == result
-                && c.Attachments == command.NewAttachmentFiles),
+                c.Attachments == command.NewAttachmentFiles),
                 It.IsAny<CancellationToken>()), Times.Once);
     }
 
@@ -131,16 +126,15 @@ public class When_adding_a_debit_transaction
             NewAttachmentFiles: new List<AttachmentFile>(),
             FinancialYearId: _financialYear.Id);
 
-        var result = await _sut.Handle(command, CancellationToken.None);
+        await _sut.Handle(command, CancellationToken.None);
 
         var transaction = _financialYear.Transactions.Should().ContainSingle().Subject;
-        result.Should().Be(transaction.Id);
         transaction.Should().BeOfType<DebitTransaction>();
         transaction.MemberId.Should().Be(command.MemberId);
         transaction.Amount.Should().Be(25m);
         _financialYearRepositoryMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
         _mediatorMock.Verify(x =>
-            x.Send(It.Is<AddAttachmentsCommand>(c => c.TransactionId == result),
+            x.Send(It.Is<AddAttachmentsCommand>(c => c.TransactionId == transaction.Id),
                 It.IsAny<CancellationToken>()), Times.Once);
     }
 

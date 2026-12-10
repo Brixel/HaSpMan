@@ -76,7 +76,7 @@ public class When_persisting_a_new_transaction
         var handler = new AddDebitTransactionHandler(
             new FinancialYearRepository(context), _mediatorMock.Object);
 
-        var result = await handler.Handle(CreateDebitCommand(financialYear.Id), CancellationToken.None);
+        await handler.Handle(CreateDebitCommand(financialYear.Id), CancellationToken.None);
 
         using var verificationContext = TestHaSpManContext.Create(_databaseName);
         var verificationYear = verificationContext.FinancialYears
@@ -84,7 +84,6 @@ public class When_persisting_a_new_transaction
             .Single(y => y.Id == financialYear.Id);
         var transaction = verificationYear.Transactions.Should().ContainSingle().Subject;
         transaction.Should().BeOfType<DebitTransaction>();
-        transaction.Id.Should().Be(result);
         transaction.Amount.Should().Be(15m);
         transaction.TransactionTypeAmounts.Should().HaveCount(2)
             .And.Contain(a => a.TransactionType == TransactionType.DebitDonation && a.Amount == 10m)
@@ -99,15 +98,14 @@ public class When_persisting_a_new_transaction
         var handler = new AddCreditTransactionHandler(
             new FinancialYearRepository(context), _mediatorMock.Object);
 
-        var result = await handler.Handle(CreateCreditCommand(financialYear.Id), CancellationToken.None);
+        await handler.Handle(CreateCreditCommand(financialYear.Id), CancellationToken.None);
 
-        using var verificationContext = TestHaSpManContext.Create(_databaseName);
+        await using var verificationContext = TestHaSpManContext.Create(_databaseName);
         var verificationYear = verificationContext.FinancialYears
             .Include(y => y.Transactions)
             .Single(y => y.Id == financialYear.Id);
         var transaction = verificationYear.Transactions.Should().ContainSingle().Subject;
         transaction.Should().BeOfType<CreditTransaction>();
-        transaction.Id.Should().Be(result);
         transaction.Amount.Should().Be(12.5m);
         transaction.TransactionTypeAmounts.Should().ContainSingle(a =>
             a.TransactionType == TransactionType.CreditBankCosts && a.Amount == 12.5m);

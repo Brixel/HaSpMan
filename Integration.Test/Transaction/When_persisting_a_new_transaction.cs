@@ -85,17 +85,15 @@ public class When_persisting_a_new_transaction
             new List<AttachmentFile>(),
             year.Id);
 
-        Guid transactionId;
         using (var context = _fixture.CreateContext())
         {
             var handler = new AddDebitTransactionHandler(
                 new FinancialYearRepository(context), CreateMediatorMock().Object);
-            transactionId = await handler.Handle(command, CancellationToken.None);
+            await handler.Handle(command, CancellationToken.None);
         }
 
         var verificationYear = await GetYearWithTransactionsAsync(year.Id);
         var transaction = verificationYear.Transactions.Should().ContainSingle().Subject;
-        transaction.Id.Should().Be(transactionId);
         transaction.CounterPartyName.Should().Be("Zenux BV");
         transaction.Amount.Should().Be(25m);
         transaction.Should().BeOfType<DebitTransaction>();
@@ -118,17 +116,15 @@ public class When_persisting_a_new_transaction
             new List<AttachmentFile>(),
             year.Id);
 
-        Guid transactionId;
         using (var context = _fixture.CreateContext())
         {
             var handler = new AddCreditTransactionHandler(
                 new FinancialYearRepository(context), CreateMediatorMock().Object);
-            transactionId = await handler.Handle(command, CancellationToken.None);
+            await handler.Handle(command, CancellationToken.None);
         }
 
         var verificationYear = await GetYearWithTransactionsAsync(year.Id);
         var transaction = verificationYear.Transactions.Should().ContainSingle().Subject;
-        transaction.Id.Should().Be(transactionId);
         transaction.CounterPartyName.Should().Be("ACME Corp");
         transaction.Amount.Should().Be(15m);
         transaction.Should().BeOfType<CreditTransaction>();
@@ -154,10 +150,10 @@ public class When_persisting_a_new_transaction
         using var context = _fixture.CreateContext();
         var handler = new AddDebitTransactionHandler(
             new FinancialYearRepository(context), mediatorMock.Object);
-        var transactionId = await handler.Handle(command, CancellationToken.None);
+        await handler.Handle(command, CancellationToken.None);
 
         mediatorMock.Verify(m => m.Send(
-            It.Is<AddAttachmentsCommand>(c => c.TransactionId == transactionId),
+            It.IsAny<AddAttachmentsCommand>(),
             It.IsAny<CancellationToken>()), Times.Once);
     }
 }

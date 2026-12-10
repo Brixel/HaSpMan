@@ -29,8 +29,7 @@ public class BankAccountMappingTests
     [Fact]
     public void It_should_map_a_bank_account_with_totals_to_a_bank_account_detail_with_total()
     {
-        var bankAccount = new Domain.BankAccount("Main account", "BE68539007547034", "creator");
-        bankAccount.Totals = new Domain.Views.BankAccountTotals(150.75m, 12);
+        var bankAccount = new Domain.BankAccount("Main account", "BE68539007547034", "creator") { Totals = new Domain.Views.BankAccountTotals(150.75m, 12) };
 
         var detail = _mapper.Map<BankAccountDetailWithTotal>(bankAccount);
 
