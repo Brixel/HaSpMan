@@ -1,7 +1,7 @@
 name: Publish
 on:
   push:
-    branches: [master]
+    branches: [master, hotfix/oidc-invalid-target]
 
 env:
   REGISTRY: ghcr.io
@@ -35,13 +35,13 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: ${{ env.REGISTRY }}/brixel/haspman-main
-          tags: type=semver,pattern={{version}},value=${{ steps.gitversion.outputs.semVer }}
+          tags: type=raw,value=0.39.2-hotfix1
       - name: Replace placeholder tokens\
         uses: cschleiden/replace-tokens@v1
         with:
           files: '["Infrastructure/helm-charts/haspman/Chart.yaml"]'
         env:
-          GITVERSION_SEMVER: ${{ steps.gitversion.outputs.semVer }}
+          GITVERSION_SEMVER: 0.39.2-hotfix1
       - name: Build and push
         id: docker_build
         uses: docker/build-push-action@v5
