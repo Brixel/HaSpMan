@@ -29,6 +29,7 @@ services:
       - 5202:8080
     volumes:
       - ./Infrastructure/Keycloak/DevRealm.json:/tmp/DevRealm.json
+    command: ["start-dev"]
  
   azurerite:
     image: mcr.microsoft.com/azure-storage/azurite
