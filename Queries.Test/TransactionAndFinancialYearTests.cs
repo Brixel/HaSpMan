@@ -148,13 +148,108 @@ public class When_getting_transactions : IDisposable
     }
 
     [Fact]
-    public async Task It_should_order_by_counterparty_descending()
+    public async Task It_should_filter_by_the_search_string_on_the_amount()
+    {
+        var result = await _sut.Handle(CreateQuery(searchString: "20"), CancellationToken.None);
+
+        result.Total.Should().Be(1);
+        result.Items.Should().ContainSingle(t => t.Id == _creditTransaction.Id);
+    }
+
+    [Fact]
+    public async Task It_should_filter_by_the_search_string_on_the_amount_fragment()
+    {
+        var result = await _sut.Handle(CreateQuery(searchString: "1"), CancellationToken.None);
+
+        result.Total.Should().Be(1);
+        result.Items.Should().ContainSingle(t => t.Id == _debitTransaction.Id);
+    }
+
+    [Fact]
+    public async Task It_should_order_by_amount_ascending()
     {
         var result = await _sut.Handle(
-            CreateQuery(orderBy: TransactionSummaryOrderOption.From, sortDirection: SortDirection.Descending),
+            CreateQuery(orderBy: TransactionSummaryOrderOption.Amount, sortDirection: SortDirection.Ascending),
             CancellationToken.None);
 
-        result.Items.Should().BeInDescendingOrder(t => t.CounterPartyName);
+        result.Items.Should().BeInAscendingOrder(t => t.Amount);
+    }
+
+    [Fact]
+    public async Task It_should_order_by_amount_descending()
+    {
+        var result = await _sut.Handle(
+            CreateQuery(orderBy: TransactionSummaryOrderOption.Amount, sortDirection: SortDirection.Descending),
+            CancellationToken.None);
+
+        result.Items.Should().BeInDescendingOrder(t => t.Amount);
+    }
+
+    [Fact]
+    public async Task It_should_order_by_received_date_time_ascending()
+    {
+        var result = await _sut.Handle(
+            CreateQuery(orderBy: TransactionSummaryOrderOption.ReceivedDateTime, sortDirection: SortDirection.Ascending),
+            CancellationToken.None);
+
+        result.Items.Should().BeInAscendingOrder(t => t.ReceivedDateTime);
+    }
+
+    [Fact]
+    public async Task It_should_order_by_received_date_time_descending()
+    {
+        var result = await _sut.Handle(
+            CreateQuery(orderBy: TransactionSummaryOrderOption.ReceivedDateTime, sortDirection: SortDirection.Descending),
+            CancellationToken.None);
+
+        result.Items.Should().BeInDescendingOrder(t => t.ReceivedDateTime);
+    }
+}
+
+public class When_getting_read_only_transactions : IDisposable
+{
+    private readonly TestHaSpManContext _dbContext = TestHaSpManContext.Create();
+    private readonly GetTransactionsHandler _sut;
+    private readonly CreditTransaction _readOnlyTransaction;
+    private readonly CreditTransaction _editableTransaction;
+
+    public When_getting_read_only_transactions()
+    {
+        var financialYear = new Domain.FinancialYear(new DateTimeOffset(new DateTime(2024, 9, 1)));
+        _readOnlyTransaction = new CreditTransaction(
+            "ACME Corp", Guid.NewGuid(), 20m,
+            new DateTimeOffset(new DateTime(2024, 10, 1)),
+            "A closed year transaction",
+            new List<Domain.TransactionAttachment>(),
+            null,
+            new List<Domain.TransactionTypeAmount> { new(Types.TransactionType.CreditBankCosts, 20m) });
+        _readOnlyTransaction.SetAsReadOnly();
+        _editableTransaction = new CreditTransaction(
+            "Other Corp", Guid.NewGuid(), 15m,
+            new DateTimeOffset(new DateTime(2024, 11, 1)),
+            "An open year transaction",
+            new List<Domain.TransactionAttachment>(),
+            null,
+            new List<Domain.TransactionTypeAmount> { new(Types.TransactionType.CreditFixedCosts, 15m) });
+        financialYear.AddTransaction(_readOnlyTransaction);
+        financialYear.AddTransaction(_editableTransaction);
+        _dbContext.FinancialYears.Add(financialYear);
+        _dbContext.SaveChanges();
+        _sut = new GetTransactionsHandler(_dbContext, TestHaSpManContext.CreateMapper());
+    }
+
+    public void Dispose() => _dbContext.Dispose();
+
+    [Fact]
+    public async Task It_should_map_the_read_only_flag()
+    {
+        var result = await _sut.Handle(
+            new GetTransactionQuery(string.Empty, 0, 10, TransactionSummaryOrderOption.Amount, SortDirection.Ascending),
+            CancellationToken.None);
+
+        result.Total.Should().Be(2);
+        result.Items.Should().ContainSingle(t => t.Id == _readOnlyTransaction.Id && t.ReadOnly);
+        result.Items.Should().ContainSingle(t => t.Id == _editableTransaction.Id && !t.ReadOnly);
     }
 }
 
