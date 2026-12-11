@@ -48,7 +48,7 @@ public class When_adding_a_member : IDisposable
     }
 
     [Fact]
-    public async Task It_should_add_the_member_and_return_its_id()
+    public async Task It_should_add_the_member()
     {
         var command = CreateCommand();
 
