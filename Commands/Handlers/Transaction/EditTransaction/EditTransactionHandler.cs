@@ -34,6 +34,11 @@ public class EditTransactionHandler : IRequestHandler<EditTransactionCommand>
                 await _financialYearRepository.GetByIdAsync(request.FinancialYearId, cancellationToken)
                     ?? throw new Exception("Could not get financial year specified in AddTransaction command");
 
+            // The transaction is already tracked by the context, so this is the
+            // domain-only add: it moves the existing entity to the other
+            // financial year. It must not go through
+            // IFinancialYearRepository.AddTransaction, which is for new
+            // transactions.
             matchingFinancialYear.AddTransaction(transaction);
             matchingFinancialYear.ChangeTransaction(request.Id, request.CounterPartyName, request.MemberId, request.BankAccountId,
                 request.ReceivedDateTime, request.TransactionTypeAmounts, request.Description);

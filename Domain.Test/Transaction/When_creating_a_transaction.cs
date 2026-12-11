@@ -41,7 +41,6 @@ public class When_creating_a_transaction
             : new DebitTransaction("ACME Corp", BankAccountId, 20m, receivedDateTime, "A description",
                 attachments, memberId, typeAmounts);
 
-        transaction.Id.Should().NotBeEmpty();
         transaction.CounterPartyName.Should().Be("ACME Corp");
         transaction.BankAccountId.Should().Be(BankAccountId);
         transaction.MemberId.Should().Be(memberId);

@@ -13,7 +13,7 @@ public record AddMemberCommand(
     double MembershipFee,
     DateTimeOffset MembershipExpiryDate,
     string PerformingUser
-) : IRequest<Guid>;
+) : IRequest<Guid>, IRequest;
 
 public class AddMemberCommandValidator : AbstractValidator<AddMemberCommand>
 {

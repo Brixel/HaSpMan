@@ -15,7 +15,7 @@ public record AddCreditTransactionCommand(
     Guid? MemberId,
     ICollection<TransactionTypeAmount> TransactionTypeAmounts,
     ICollection<AttachmentFile> NewAttachmentFiles,
-    Guid FinancialYearId) : IRequest<Guid>;
+    Guid FinancialYearId) : IRequest;
 
 public class AddCreditTransactionCommandValidator : AbstractValidator<AddCreditTransactionCommand>
 {

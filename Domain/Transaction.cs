@@ -15,7 +15,6 @@ public abstract class Transaction
         Guid? memberId,
         ICollection<TransactionTypeAmount> transactionTypeAmounts)
     {
-        Id = Guid.NewGuid();
         DateFiled = DateTimeOffset.Now;
 
         if (string.IsNullOrWhiteSpace(counterPartyName))

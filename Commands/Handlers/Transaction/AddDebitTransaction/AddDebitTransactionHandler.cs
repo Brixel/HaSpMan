@@ -5,7 +5,7 @@ using Domain.Interfaces;
 
 namespace Commands.Handlers.Transaction.AddDebitTransaction;
 
-public class AddDebitTransactionHandler : IRequestHandler<AddDebitTransactionCommand, Guid>
+public class AddDebitTransactionHandler : IRequestHandler<AddDebitTransactionCommand>
 {
     private readonly IFinancialYearRepository _financialYearRepository;
     private readonly IMediator _mediator;
@@ -15,7 +15,7 @@ public class AddDebitTransactionHandler : IRequestHandler<AddDebitTransactionCom
         _financialYearRepository = financialYearRepository;
         _mediator = mediator;
     }
-    public async Task<Guid> Handle(AddDebitTransactionCommand request, CancellationToken cancellationToken)
+    public async Task Handle(AddDebitTransactionCommand request, CancellationToken cancellationToken)
     {
         var financialYear =
             await _financialYearRepository.GetByIdAsync(request.FinancialYearId, cancellationToken)
@@ -32,7 +32,5 @@ public class AddDebitTransactionHandler : IRequestHandler<AddDebitTransactionCom
         await _financialYearRepository.SaveChangesAsync(cancellationToken);
 
         await _mediator.Send(new AddAttachmentsCommand(transaction.Id, request.NewAttachmentFiles), cancellationToken);
-
-        return transaction.Id;
     }
 }

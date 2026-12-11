@@ -41,7 +41,6 @@ public class Member
         if (membershipFee < 0)
             throw new ArgumentException("Membership fee can not be negative", nameof(membershipFee));
 
-        Id = Guid.NewGuid();
         FirstName = firstName;
         LastName = lastName;
         Address = address;

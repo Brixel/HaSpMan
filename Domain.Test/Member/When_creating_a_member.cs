@@ -28,7 +28,6 @@ public class When_creating_a_member
             email: "jane@example.com",
             phoneNumber: "+3212345678");
 
-        member.Id.Should().NotBeEmpty();
         member.FirstName.Should().Be("Jane");
         member.LastName.Should().Be("Doe");
         member.Name.Should().Be("Jane Doe");

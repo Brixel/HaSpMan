@@ -14,7 +14,7 @@ public record AddDebitTransactionCommand(
     Guid? MemberId,
     ICollection<TransactionTypeAmount> TransactionTypeAmounts,
     ICollection<AttachmentFile> NewAttachmentFiles,
-    Guid FinancialYearId) : IRequest<Guid>;
+    Guid FinancialYearId) : IRequest;
 
 public class AddDebitTransactionCommandValidator : AbstractValidator<AddDebitTransactionCommand>
 {

@@ -50,7 +50,7 @@
             _newMember.Email!, _newMember.PhoneNumber!, 
             _newMember.MembershipFee, _newMember.MembershipExpiryDate!.Value, performingUser);
 
-        var response = await _mediator.Send(command);
+        await _mediator.Send(command);
         Snackbar.Clear();
         Snackbar.Add($"Member {_newMember.FirstName} {_newMember.LastName} added successfully!", Severity.Success);
         NavManager.NavigateTo("/members");

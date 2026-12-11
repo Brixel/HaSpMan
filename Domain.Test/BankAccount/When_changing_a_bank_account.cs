@@ -11,7 +11,6 @@ public class When_creating_a_bank_account
     {
         var bankAccount = new Domain.BankAccount("Main account", "BE1234567890", "admin");
 
-        bankAccount.Id.Should().NotBeEmpty();
         bankAccount.Name.Should().Be("Main account");
         bankAccount.AccountNumber.Should().Be("BE1234567890");
     }
