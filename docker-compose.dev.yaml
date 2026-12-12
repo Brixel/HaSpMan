@@ -1,19 +1,30 @@
 version: "3.1"
 services:
+  db-data-permissions:
+    image: alpine:3.21
+    user: "0:0"
+    volumes:
+      - mssql-data:/var/opt/mssql/data
+    command: [ "chown", "10001:10001", "/var/opt/mssql/data" ]
+    restart: "no"
+
   db:
     image: "mcr.microsoft.com/mssql/server:2022-latest"
     environment:
       MSSQL_SA_PASSWORD: Dev-db-Password
       ACCEPT_EULA: "Y"
     volumes:
-      - ./.dev/mssql/data:/var/opt/mssql/data
+      - mssql-data:/var/opt/mssql/data
+    depends_on:
+      db-data-permissions:
+        condition: service_completed_successfully
     ports:
       - 5201:1433
     healthcheck:
       test: /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1" || exit 1
       interval: 5s
       retries: 20
-    
+  
   db-init:
     image: mcr.microsoft.com/mssql/server:2022-latest
     depends_on:
@@ -37,8 +48,10 @@ services:
   keycloak:
     image: quay.io/keycloak/keycloak:26.8.2
     depends_on:
-      - db
-      - db-init
+      db:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
     environment:
       KC_HTTP_ENABLED: true
       KC_HOSTNAME: "http://localhost:5202/auth"
@@ -54,8 +67,8 @@ services:
       - 5202:8080
     volumes:
       - ./Infrastructure/Keycloak/DevRealm.json:/opt/keycloak/data/import/DevRealm.json:ro
-    command: ["start-dev", "--import-realm"]
- 
+    command: [ "start-dev", "--import-realm" ]
+  
   azurerite:
     image: mcr.microsoft.com/azure-storage/azurite
     ports:
@@ -70,3 +83,6 @@ services:
     ports:
       - '5203:80'
       - '5204:25'
+
+volumes:
+  mssql-data:
