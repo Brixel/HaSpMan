@@ -1,36 +1,60 @@
 version: "3.1"
 services:
   db:
-    image: "mcr.microsoft.com/mssql/server"
+    image: "mcr.microsoft.com/mssql/server:2022-latest"
     environment:
-      SA_PASSWORD: Dev-db-Password
+      MSSQL_SA_PASSWORD: Dev-db-Password
       ACCEPT_EULA: "Y"
     volumes:
       - ./.dev/mssql/data:/var/opt/mssql/data
     ports:
       - 5201:1433
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1" || exit 1
+      interval: 5s
+      retries: 20
+    
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint: [ "/opt/mssql-tools18/bin/sqlcmd" ]
+    command:
+      - -C
+      - -b
+      - -S
+      - db
+      - -U
+      - sa
+      - -P
+      - Dev-db-Password
+      - -Q
+      - >-
+        IF DB_ID('HaSpMan') IS NULL CREATE DATABASE HaSpMan COLLATE Latin1_General_100_CI_AS_SC_UTF8;
+        ALTER DATABASE HaSpMan SET READ_COMMITTED_SNAPSHOT ON WITH ROLLBACK IMMEDIATE;
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.8.2
     depends_on:
       - db
+      - db-init
     environment:
-      PROXY_ADDRESS_FORWARDING: "true"
+      KC_HTTP_ENABLED: true
+      KC_HOSTNAME: "http://localhost:5202/auth"
+      KC_HTTP_RELATIVE_PATH: "/auth"
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: admin
-      KC_HTTP_RELATIVE_PATH: /auth
-      DB_VENDOR: mssql
-      DB_ADDR: db
-      DB_DATABASE: HaSpMan
-      DB_USER: sa
-      DB_PASSWORD: Dev-db-Password
+      KC_DB: mssql
+      KC_DB_URL: "jdbc:sqlserver://db:1433;databaseName=HaSpMan;encrypt=true;trustServerCertificate=true"
+      KC_DB_USERNAME: sa
+      KC_DB_PASSWORD: Dev-db-Password
       TZ: Europe/Brussels
-      KEYCLOAK_IMPORT: /tmp/DevRealm.json
     ports:
       - 5202:8080
     volumes:
-      - ./Infrastructure/Keycloak/DevRealm.json:/tmp/DevRealm.json
-    command: ["start-dev"]
+      - ./Infrastructure/Keycloak/DevRealm.json:/opt/keycloak/data/import/DevRealm.json:ro
+    command: ["start-dev", "--import-realm"]
  
   azurerite:
     image: mcr.microsoft.com/azure-storage/azurite
