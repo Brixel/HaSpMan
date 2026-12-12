@@ -36,7 +36,7 @@
         <MudCardContent>
             <MudGrid Class="flex-wrap" Justify="Justify.SpaceBetween" Spacing="2">
                 <MudItem xs="2">
-                    <MudRadioGroup Value="IsSearchForMembership">
+                    <MudRadioGroup @bind-Value="IsSearchForMembership">
                         <MudRadio Value="false">Non-members</MudRadio>
                         <MudRadio Value="true">Members</MudRadio>
                     </MudRadioGroup>
