@@ -68,7 +68,7 @@
 
         var memberId = Transaction.Counterparty.MemberId;
         var expirationDate = Transaction.NewMembershipExpirationDate;
-        var applyCalculation = Transaction.ApplyMembershipCalculation;
+        var extendMembershipViaTransaction = Transaction.ExtendMembershipViaTransaction;
         var command = new EditTransactionCommand(
             Id: TransactionId,
             CounterPartyName: Transaction.Counterparty.Name!,
@@ -86,7 +86,7 @@
 
         await Mediator.Send(command);
 
-        if (memberId.HasValue && expirationDate.HasValue && applyCalculation)
+        if (memberId.HasValue && expirationDate.HasValue && extendMembershipViaTransaction)
         {
             await Mediator.Send(new ExtendMembershipCommand(memberId.Value, expirationDate.Value, username));
         }
