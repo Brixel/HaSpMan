@@ -42,7 +42,7 @@ public class TransactionForm
     public ICollection<TransactionAttachment> TransactionAttachments { get; set; }
     public ICollection<NewTransactionAttachment> NewTransactionAttachments { get; set; }
     public DateTime? NewMembershipExpirationDate { get; set; }
-    public bool ApplyMembershipCalculation { get; set; }
+    public bool ExtendMembershipViaTransaction { get; set; } = true;
 }
 
 public class TransactionTypeAmountForm

@@ -45,7 +45,7 @@
         var username = UserAccessor.User.GetName()!;
         var memberId = _newTransaction.Counterparty.MemberId;
         var expirationDate = _newTransaction.NewMembershipExpirationDate;
-        var newTransactionApplyMembershipCalculation = _newTransaction.ApplyMembershipCalculation;
+        var extendMembershipViaTransaction = _newTransaction.ExtendMembershipViaTransaction;
         switch (_selectedTransactionTypeGroup)
         {
             case TransactionTypeGroup.Credit:
@@ -61,7 +61,7 @@
                 break;
             }
         }
-        if (memberId.HasValue && expirationDate.HasValue && newTransactionApplyMembershipCalculation)
+        if (memberId.HasValue && expirationDate.HasValue && extendMembershipViaTransaction)
         {
             await Mediator.Send(new ExtendMembershipCommand(memberId.Value, expirationDate.Value, username));
         }
