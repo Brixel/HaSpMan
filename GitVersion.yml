@@ -1,8 +1,11 @@
-mode: MainLine
-major-version-bump-message: "(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\\([\\w\\s]*\\))?(!:|:.*\\n\\n.*\\n\\n.*BREAKING.*).*"
-minor-version-bump-message: "(feat)(\\([\\w\\s]*\\))?:"
-patch-version-bump-message: "(build|chore|ci|docs|fix|perf|refactor|revert|style|test)(\\([\\w\\s]*\\))?:(.*\\n\\n.*\\n\\n.*BREAKING.*){0}"
-branches:
-  master:
-    regex: (^main$|^origin\/main$|^master$|^origin\/master$)
-    is-mainline: true
+calculation:
+  strategies:
+    - Mainline
+  tag-prefix: ^haspman-
+  major-version-bump-message: "(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\\([\\w\\s]*\\))?(!:|:.*\\n\\n.*\\n\\n.*BREAKING).*"
+  minor-version-bump-message: "(feat)(\\([\\w\\s]*\\))?:"
+  patch-version-bump-message: "(build|chore|ci|docs|fix|perf|refactor|revert|style|test)(\\([\\w\\s]*\\))?:(.*\\n\\n.*\\n\\n.*BREAKING.*){0}"
+  branches:
+    main:
+      mode: ContinuousDeployment
+output: {}
