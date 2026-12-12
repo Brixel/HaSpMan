@@ -8,7 +8,7 @@ namespace Web.Extensions;
 
 public static class AuthExtensions
 {
-    public static IServiceCollection AddCustomAuthentication(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddCustomAuthentication(this IServiceCollection services, IConfiguration configuration, IWebHostEnvironment environment)
     {
         var configurationSection = configuration.GetSection(OidcConfig.SectionName);
         var oidcConfig = configurationSection.Get<OidcConfig>()
@@ -30,7 +30,7 @@ public static class AuthExtensions
             options.ResponseType = Microsoft.IdentityModel.Protocols.OpenIdConnect.OpenIdConnectResponseType.Code;
             options.CallbackPath = new PathString("/callback");
 
-            options.RequireHttpsMetadata = true;
+            options.RequireHttpsMetadata = !environment.IsDevelopment();
             options.SaveTokens = true;
 
             // Add handling of lo

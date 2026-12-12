@@ -16,8 +16,9 @@ services:
       - db
     environment:
       PROXY_ADDRESS_FORWARDING: "true"
-      KEYCLOAK_USER: admin
-      KEYCLOAK_PASSWORD: admin
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HTTP_RELATIVE_PATH: /auth
       DB_VENDOR: mssql
       DB_ADDR: db
       DB_DATABASE: HaSpMan
