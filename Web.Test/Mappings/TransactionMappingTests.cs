@@ -113,6 +113,6 @@ public class TransactionMappingTests
         form.TransactionAttachments.Should().ContainSingle(a => a.FileName == "invoice.pdf");
         form.NewTransactionAttachments.Should().BeEmpty();
         form.NewMembershipExpirationDate.Should().BeNull();
-        form.ApplyMembershipCalculation.Should().BeFalse();
+        form.ExtendMembershipViaTransaction.Should().BeFalse();
     }
 }
