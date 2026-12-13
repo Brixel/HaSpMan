@@ -78,6 +78,15 @@
         "clientRole": false,
         "containerId": "DevRealm",
         "attributes": {}
+      },
+      {
+        "id": "7fb2e78f-ff67-46f6-8c76-3d71f011c0ae",
+        "name": "Administrator",
+        "description": "Allows access to HaSpMan as an administrator",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "DevRealm",
+        "attributes": {}
       }
     ],
     "client": {
@@ -624,6 +633,24 @@
       "authenticationFlowBindingOverrides": {},
       "fullScopeAllowed": true,
       "nodeReRegistrationTimeout": -1,
+      "protocolMappers": [
+        {
+          "id": "2f2c7af7-90fd-4557-916b-f08dcf7de3f7",
+          "name": "HaSpMan realm roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "foo",
+            "id.token.claim": "true",
+            "access.token.claim": "false",
+            "userinfo.token.claim": "false",
+            "claim.name": "role",
+            "jsonType.label": "String",
+            "multivalued": "true"
+          }
+        }
+      ],
       "defaultClientScopes": ["web-origins", "profile", "roles", "email"],
       "optionalClientScopes": [
         "address",

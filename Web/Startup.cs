@@ -63,7 +63,7 @@ public class Startup
         services.AddScoped<IAttachmentStorage, AttachmentStorage>();
         services.AddScoped<IFinancialYearRepository, FinancialYearRepository>();
         services.AddAutoMapper(
-            o => o.LicenseKey = "",
+            o => o.LicenseKey = Configuration["AutoMapper:License"],
             typeof(MapperProfiles.MemberProfile),
             typeof(MapperProfiles.TransactionProfile),
             typeof(Queries.MapperProfiles.MemberProfile),
@@ -72,7 +72,11 @@ public class Startup
         // Add query and command assemblies to mediatr
         var queryAssembly = typeof(SearchMembersQuery).Assembly;
         var commandAssembly = typeof(AddDebitTransactionCommand).Assembly;
-        services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(new[] { queryAssembly, commandAssembly }));
+        services.AddMediatR(cfg =>
+        {
+            cfg.RegisterServicesFromAssemblies(new[] { queryAssembly, commandAssembly });
+            cfg.LicenseKey = Configuration["AutoMapper:License"];
+        });
 
         // For all the validators, register them with dependency injection as scoped
         AssemblyScanner.FindValidatorsInAssembly(commandAssembly)
