@@ -47,7 +47,7 @@ public class TransactionProfile : Profile
                 o => o.MapFrom(x => new AutocompleteCounterparty(x.CounterPartyName, x.MemberId)))
             .ForMember(x => x.TransactionAttachments, o => o.MapFrom(x => x.TransactionAttachments))
             .ForMember(x => x.NewMembershipExpirationDate, o => o.Ignore())
-            .ForMember(x => x.ApplyMembershipCalculation, o => o.Ignore())
+            .ForMember(x => x.ExtendMembershipViaTransaction, o => o.Ignore())
             .ForMember(x => x.NewTransactionAttachments, o => o.Ignore())
             .ForMember(m => m.FinancialYearId, o => o.Ignore());
 

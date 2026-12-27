@@ -171,7 +171,7 @@
             </MudText>
             @if (CanExtendMembership && SelectedMember != null)
             {
-                <MudCheckBox Color="Color.Secondary" @bind-Value="Transaction.ApplyMembershipCalculation">
+                <MudCheckBox Color="Color.Secondary" @bind-Value="Transaction.ExtendMembershipViaTransaction">
                     Extend
                     membership for @SelectedMember.FirstName: @SelectedMember.MembershipFee.ToString("C", CultureInfo.CurrentUICulture). This gives @AmountOfMonths
                     more month(s) of membership
